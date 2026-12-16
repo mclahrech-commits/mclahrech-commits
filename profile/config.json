@@ -1,0 +1,225 @@
+{
+  "github": {
+    "username": "mclahrech-commits"
+  },
+  "photo": "profile/photo.png",
+  "photoCrop": {
+    "left": 12,
+    "top": 12,
+    "size": 320
+  },
+  "profile": {
+    "name": "MOSFA",
+    "role": "Full stack developer and AI engineer who builds cinematic, animated web apps",
+    "location": "Sidi Bel Abbes, Algeria"
+  },
+  "about": [
+    {
+      "message": "Rura: agricultural marketplace for Algeria, farmers to buyers",
+      "tag": "JavaScript"
+    },
+    {
+      "message": "skyroute-mcp-data-analysis: airport analytics, AI chat, ML hub prediction",
+      "tag": "HTML"
+    },
+    {
+      "message": "RAG-based-AI-Chatbot: medical chatbot trained on Wikipedia articles",
+      "tag": "Python"
+    },
+    {
+      "message": "Book-Recommendation-Agent: AI agent for 10,000 Goodreads books",
+      "tag": "Python"
+    },
+    {
+      "message": "Pawlink: pet adoption website, UI and animation design",
+      "tag": "JavaScript"
+    },
+    {
+      "message": "portfolio: my personal portfolio website",
+      "tag": "JavaScript"
+    }
+  ],
+  "stack": [
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    },
+    {
+      "name": "Java",
+      "icon": "line:java"
+    },
+    {
+      "name": "HTML5",
+      "icon": "html5"
+    },
+    {
+      "name": "CSS",
+      "icon": "css"
+    },
+    {
+      "name": "React",
+      "icon": "react"
+    },
+    {
+      "name": "Node.js",
+      "icon": "nodedotjs"
+    },
+    {
+      "name": "Express",
+      "icon": "express"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "name": "Prisma",
+      "icon": "prisma"
+    },
+    {
+      "name": "Tailwind",
+      "icon": "tailwindcss"
+    },
+    {
+      "name": "Vite",
+      "icon": "vite"
+    },
+    {
+      "name": "FastAPI",
+      "icon": "fastapi"
+    },
+    {
+      "name": "Plotly",
+      "icon": "plotly"
+    },
+    {
+      "name": "Git",
+      "icon": "git"
+    },
+    {
+      "name": "GitHub",
+      "icon": "github"
+    }
+  ],
+  "projects": [
+    {
+      "name": "skyroute-mcp-data-analysis",
+      "url": "https://github.com/mclahrech-commits/skyroute-mcp-data-analysis",
+      "description": "Global airport analytics platform with AI chat queries, interactive flight network maps and ML hub prediction.",
+      "language": "HTML",
+      "tags": [
+        "FastAPI",
+        "Plotly",
+        "ML"
+      ]
+    },
+    {
+      "name": "portfolio",
+      "url": "https://github.com/mclahrech-commits/portfolio",
+      "description": "My personal portfolio website.",
+      "language": "JavaScript",
+      "tags": [
+        "Portfolio",
+        "Website"
+      ]
+    },
+    {
+      "name": "Book-Recommendation-Agent",
+      "url": "https://github.com/mclahrech-commits/Book-Recommendation-Agent",
+      "description": "AI agent that answers questions about ~10,000 Goodreads books by calling a search tool (function calling).",
+      "language": "Python",
+      "tags": [
+        "Streamlit",
+        "pandas",
+        "LLM agent"
+      ]
+    },
+    {
+      "name": "Rura",
+      "url": "https://github.com/mclahrech-commits/Rura",
+      "description": "Full-stack agricultural marketplace for Algeria: farmers, shepherds, traders and buyers in one place.",
+      "language": "JavaScript",
+      "tags": [
+        "React",
+        "Node.js",
+        "Prisma"
+      ]
+    },
+    {
+      "name": "RAG-based-AI-Chatbot",
+      "url": "https://github.com/mclahrech-commits/RAG-based-AI-Chatbot",
+      "description": "Limited medicine AI chatbot trained on Wikipedia medical articles.",
+      "language": "Python",
+      "tags": [
+        "RAG",
+        "LLM",
+        "Chatbot"
+      ]
+    },
+    {
+      "name": "Pawlink",
+      "url": "https://github.com/mclahrech-commits/Pawlink",
+      "description": "Adoption center website. Team project, I was the UI and animation designer.",
+      "language": "JavaScript",
+      "tags": [
+        "Team project",
+        "UI",
+        "Animation"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/mclahrech-commits",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/",
+      "icon": "line:linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:you@example.com",
+      "icon": "line:mail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "sub": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "sub": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ]
+    }
+  }
+}

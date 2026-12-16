@@ -16,24 +16,46 @@ export async function header(ctx, mode) {
   const sq = c.t.sq;
   const R = rng(seedOf(p.name));
 
-  // --- photo: kept as is (static, no animation), embedded as a data URI, circular like the avatar
-  // photo: profile/photo.png if present (with photoCrop), else the avatar fetched from GitHub
+  // --- face: photo -> 40x40 grid of rounded squares in 7 shades (animated, rippling in from the corner).
+  // Source: profile/photo.png if present, else the avatar fetched from GitHub (profile/data/avatar.png).
+  const N = 40, P = 9, S = 8, fx = 50, fy = 30;
   let file = path.join(ROOT, cfg.photo ?? 'profile/photo.png');
-  let crop = cfg.photoCrop;
-  if (!fs.existsSync(file)) {
-    file = path.join(ROOT, 'profile/data/avatar.png');
-    crop = null;
+  if (!fs.existsSync(file)) file = path.join(ROOT, 'profile/data/avatar.png');
+  const empty = [];
+  if (fs.existsSync(file)) {
+    const meta = await sharp(file).metadata();
+    const W = meta.width, H = meta.height, m = Math.min(W, H);
+    const f = cfg.photoCrop && cfg.photoCrop.size <= 1 ? cfg.photoCrop : { left: 0.1, top: 0.06, size: 0.81 };
+    const cs = Math.round(f.size * m);
+    const cl = Math.round((W - m) / 2 + f.left * m);
+    const ct = Math.round((H - m) / 2 + f.top * m);
+    const { data } = await sharp(file)
+      .extract({ left: cl, top: ct, width: Math.min(cs, W - cl), height: Math.min(cs, H - ct) })
+      .resize(N, N, { fit: 'cover', kernel: 'lanczos3' })
+      .flatten({ background: '#ffffff' })
+      .greyscale()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const ramp = shades(sq, 7);
+    for (let j = 0; j < N; j++) {
+      for (let i = 0; i < N; i++) {
+        const ox = cl + ((i + 0.5) / N) * cs, oy = ct + ((j + 0.5) / N) * cs;
+        const outside = Math.hypot(ox - W / 2, oy - H / 2) > 0.49 * m; // outside the round avatar
+        const ink = outside ? 0 : 1 - data[j * N + i] / 255;
+        const v = Math.min(1, Math.pow(Math.min(1, ink * 1.5), 1.15));
+        const lvl = v < 0.18 ? 0 : Math.max(1, Math.round(v * 6));
+        const x = fx + i * P, y = fy + j * P;
+        if (lvl === 0) empty.push([x, y]);
+        else {
+          const start = 0.1 + ((i + j) / (2 * N)) * 1.9 + R() * 0.2;
+          c.add(c.rect(x, y, S, S, { fill: ramp[lvl], rx: 2.2, anim: c.anim('pop', start, 0.4) }));
+        }
+      }
+    }
+  } else {
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) empty.push([fx + i * P, fy + j * P]);
   }
-  const hasPhoto = fs.existsSync(file);
-  let buf = null;
-  if (hasPhoto) {
-    let img = sharp(file);
-    if (crop) img = img.extract({ left: crop.left, top: crop.top, width: crop.size, height: crop.size });
-    buf = await img.resize(360, 360, { fit: 'cover', kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toBuffer();
-  }
-  c.defs.push('<clipPath id="ph"><circle cx="230" cy="210" r="180"/></clipPath>');
-  if (buf) c.add(`<image href="data:image/png;base64,${buf.toString('base64')}" x="50" y="30" width="360" height="360" clip-path="url(#ph)"/>`);
-  c.add(`<circle cx="230" cy="210" r="180" fill="none" stroke="${c.t.border}" stroke-width="2"/>`);
+  c.body.unshift(c.staticSquares(empty, S, sq[0]));
 
   // --- name grid: random contribution graph, then the name lights up
   const COLS = 47, ROWS = 11, GP = 16, GS = 13, gx = 455, gy = 64;
